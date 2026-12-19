@@ -1,30 +1,41 @@
 :root {
   --c-background: #2c323a;
-  --c-context-fg: #dcdedf;
-  --c-context-bg: #2c2c2c;
-  --c-context-inner-border: #404040;
-  --c-context-outer-border: #4b4b4b;
 }
 
-.ContextMenuPopupBody .contextmenu_contextMenuContents:not(.supernav_MenuPopup),
 .collectionview_OuterContainer,
 .libraryhome_LibraryHome {
   background: var(--c-background);
 }
 
+.ContextMenuPopupBody {
+  --c-context-outer-border: #4b4b4b;
+
+  .contextmenu_contextMenuContents:not(.supernav_MenuPopup) {
+    background: var(--c-context-bg);
+    border: 1px solid var(--c-context-outer-border);
+  }
+}
+
+@mixin apply-context-menu-theme() {
+  .ContextMenuPopupBody {
+    --c-context-bg: var(--c-background);
+  }
+}
+
 @mixin apply-w11-context-menu-theme() {
   .ContextMenuPopupBody {
-    .contextmenu_contextMenuContents:not(.supernav_MenuPopup) {
-      background: var(--c-context-bg);
-      border: 1px solid var(--c-context-outer-border);
+    --c-context-bg: #2c2c2c;
+    --c-context-hover-fg: #dcdedf;
+    --c-context-inner-border: #404040;
 
+    .contextmenu_contextMenuContents:not(.supernav_MenuPopup) {
       .contextmenu_contextMenuItem {
         border-radius: 4px;
 
         &:hover,
         &:hover .jumplist_Running {
           background: var(--c-context-outer-border);
-          color: var(--c-context-fg);
+          color: var(--c-context-hover-fg);
         }
       }
 
@@ -35,4 +46,5 @@
   }
 }
 
+@include apply-context-menu-theme();
 // @include apply-w11-context-menu-theme();
