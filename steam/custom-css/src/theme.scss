@@ -1,47 +1,38 @@
 :root {
-  // --c-background: #1b2837;
   --c-background: #2c323a;
   --c-context-fg: #dcdedf;
   --c-context-bg: #2c2c2c;
   --c-context-inner-border: #404040;
   --c-context-outer-border: #4b4b4b;
-  /* --c-sidebar: #171718; */
 }
 
-/* .libraryhome_InnerContainer,
-.libraryhome_UpdatesContainer {
-  background: var(--c-background) !important;
-} */
-
-/* .gamelistbar_Container {
-  background: var(--c-sidebar) !important;
-} */
-
+.ContextMenuPopupBody .contextmenu_contextMenuContents:not(.supernav_MenuPopup),
 .collectionview_OuterContainer,
 .libraryhome_LibraryHome {
   background: var(--c-background);
 }
 
-.ContextMenuPopupBody {
-  // background: var(--c-context-outer-border) !important;
+@mixin apply-w11-context-menu-theme() {
+  .ContextMenuPopupBody {
+    .contextmenu_contextMenuContents:not(.supernav_MenuPopup) {
+      background: var(--c-context-bg);
+      border: 1px solid var(--c-context-outer-border);
 
-  .contextmenu_contextMenuContents:not(.supernav_MenuPopup) {
-    background: var(--c-context-bg);
-    border: 1px solid var(--c-context-outer-border);
-    /* border-radius: 5px; */
+      .contextmenu_contextMenuItem {
+        border-radius: 4px;
 
-    .contextmenu_contextMenuItem {
-      border-radius: 4px;
-
-      &:hover,
-      &:hover .jumplist_Running {
-        background: var(--c-context-outer-border);
-        color: var(--c-context-fg);
+        &:hover,
+        &:hover .jumplist_Running {
+          background: var(--c-context-outer-border);
+          color: var(--c-context-fg);
+        }
       }
-    }
 
-    .contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem {
-      border-color: var(--c-context-inner-border);
+      .contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem {
+        border-color: var(--c-context-inner-border);
+      }
     }
   }
 }
+
+// @include apply-w11-context-menu-theme();

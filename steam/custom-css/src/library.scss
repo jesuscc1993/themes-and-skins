@@ -59,194 +59,201 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
   }
 }
 
-/* hide address bar */
-.steamdesktop_URLBar_,
-.steamdesktop_URLBarReplacement_ {
-  display: none !important;
+@mixin hide-address-bar() {
+  .steamdesktop_URLBar_,
+  .steamdesktop_URLBarReplacement_ {
+    display: none !important;
+  }
 }
 
-/* hide news, sidebar and bottom bar until hovered */
-.bottombar_BottomBarContainer,
-.library_LeftListSizableContainer,
-.libraryhome_UpdatesContainer {
-  position: absolute;
-  transition-delay: 333ms;
-  transition-duration: 150ms;
-  z-index: 100;
-}
-
-.bottombar_BottomBarContainer {
-  bottom: 0;
-  width: 100%;
-  // padding-top: 24px;
-
-  .bottombar_BottomBar {
-    flex: 0 0 var(--bottom-bar-height);
+@mixin hide-news-sidebar-and-bottom-bar-until-hovered() {
+  .bottombar_BottomBarContainer,
+  .library_LeftListSizableContainer,
+  .libraryhome_UpdatesContainer {
+    position: absolute;
+    transition-delay: 333ms;
+    transition-duration: 150ms;
+    z-index: 100;
   }
 
-  // &:not(:hover) {
-  //   margin-bottom: calc(var(--height) * -1);
+  .bottombar_BottomBarContainer {
+    bottom: 0;
+    width: 100%;
+    // padding-top: 24px;
+
+    .bottombar_BottomBar {
+      flex: 0 0 var(--bottom-bar-height);
+    }
+
+    // &:not(:hover) {
+    //   margin-bottom: calc(var(--height) * -1);
+    // }
+  }
+
+  .library_LeftListSizableContainer {
+    height: 100%;
+    max-width: none;
+    min-width: 0;
+    padding-right: var(--library-padding);
+    width: var(--library-sidebar-width);
+
+    &:not(:hover) {
+      margin-left: calc(var(--library-sidebar-width) * -1);
+    }
+  }
+
+  .library_LeftListSizableContainer
+    .ReactVirtualized__Grid__innerScrollContainer {
+    padding-bottom: 48px;
+  }
+
+  .libraryhome_UpdatesContainer {
+    --padding: 16px;
+    border-bottom: 16px solid #2c323a;
+    height: calc(var(--library-updates-height) + var(--padding)) !important;
+    width: 100%;
+
+    &:hover {
+      border-bottom-width: 0;
+    }
+    &:not(:hover) {
+      margin-top: calc(var(--library-updates-height) * -1);
+    }
+  }
+
+  // .LibraryDisplaySizeSmall .libraryhomenewupdates_PartnerEventRowCapsule_ {
+  //   min-width: calc(100% / 6 - 64px);
   // }
-}
 
-.library_LeftListSizableContainer {
-  height: 100%;
-  max-width: none;
-  min-width: 0;
-  padding-right: var(--library-padding);
-  width: var(--library-sidebar-width);
-
-  &:not(:hover) {
-    margin-left: calc(var(--library-sidebar-width) * -1);
+  .library_LibraryWindowDivider {
+    display: none;
   }
 }
 
-.library_LeftListSizableContainer
-  .ReactVirtualized__Grid__innerScrollContainer {
-  padding-bottom: 48px;
-}
+/* resize covers */
 
-.libraryhome_UpdatesContainer {
-  --padding: 16px;
-  border-bottom: 16px solid #2c323a;
-  height: calc(var(--library-updates-height) + var(--padding)) !important;
-  width: 100%;
-
-  &:hover {
-    border-bottom-width: 0;
-  }
-  &:not(:hover) {
-    margin-top: calc(var(--library-updates-height) * -1);
-  }
-}
-
-// .LibraryDisplaySizeSmall .libraryhomenewupdates_PartnerEventRowCapsule_ {
-//   min-width: calc(100% / 6 - 64px);
-// }
-
-.library_LibraryWindowDivider {
-  display: none;
-}
-/* */
-
-/* custom cover sizes */
 /* custom cover sizes: grids */
-.libraryhome_LibraryHome,
-.collectionview_Container {
-  padding: var(--library-section-gap) var(--library-padding)
-    calc(var(--library-padding) + var(--bottom-bar-height));
-}
-.libraryhomeshowcases_ShowcaseGrid,
-.appgrid_YourCollection {
-  gap: var(--grid-gap) !important;
-  grid-auto-rows: var(--cover-height) !important;
-  grid-template-columns: repeat(auto-fill, var(--cover-width)) !important;
-  justify-content: center !important;
-  padding: 8px 0 !important;
-}
-.libraryhomeshowcases_ShowcaseHeader,
-.appgrid_AppGridSectionHeader {
-  padding-left: 0;
-}
-.appgrid_AppGridSectionHeader {
-  margin-left: 0;
-  transform: none;
-}
-.cssgrid_Container {
-  height: auto !important;
-}
-.appportrait_LibraryItemBox {
-  border-width: 0 !important;
+@mixin resize-grid-covers() {
+  .libraryhome_LibraryHome,
+  .collectionview_Container {
+    padding: var(--library-section-gap) var(--library-padding)
+      calc(var(--library-padding) + var(--bottom-bar-height));
+  }
+  .libraryhomeshowcases_ShowcaseGrid,
+  .appgrid_YourCollection {
+    gap: var(--grid-gap) !important;
+    grid-auto-rows: var(--cover-height) !important;
+    grid-template-columns: repeat(auto-fill, var(--cover-width)) !important;
+    justify-content: center !important;
+    padding: 8px 0 !important;
+  }
+  .libraryhomeshowcases_ShowcaseHeader,
+  .appgrid_AppGridSectionHeader {
+    padding-left: 0;
+  }
+  .appgrid_AppGridSectionHeader {
+    margin-left: 0;
+    transform: none;
+  }
+  .cssgrid_Container {
+    height: auto !important;
+  }
+  .appportrait_LibraryItemBox {
+    border-width: 0 !important;
+  }
 }
 
 /* custom cover sizes: collections */
-.allcollections_ScrollContainer {
-  padding: 24px 12px 0 !important;
-}
-.allcollections_Grid {
-  gap: var(--grid-gap) !important;
-  grid-auto-rows: var(--cover-width) !important;
-  grid-template-columns: repeat(auto-fill, var(--cover-width)) !important;
-}
-.allcollections_Collection_ .allcollections_CollectionLabel_ {
-  box-sizing: border-box;
-  width: 100%;
+@mixin resize-collection-covers() {
+  .allcollections_ScrollContainer {
+    padding: 24px 12px 0 !important;
+  }
+  .allcollections_Grid {
+    gap: var(--grid-gap) !important;
+    grid-auto-rows: var(--cover-width) !important;
+    grid-template-columns: repeat(auto-fill, var(--cover-width)) !important;
+  }
+  .allcollections_Collection_ .allcollections_CollectionLabel_ {
+    box-sizing: border-box;
+    width: 100%;
+  }
 }
 
 /* custom cover sizes: recent games */
-.libraryhomeshowcases_Showcase_ .libraryhomeshowcases_ChildrenContainer_ {
-  margin: 0 2px !important;
-}
-.libraryhomerecentgames_RecentGame_ {
-  &:first-child {
-    .libraryhomerecentgames_RecentGameMediaContainer {
-      width: var(--cover-width-landscape) !important;
-      height: var(--cover-height) !important;
+@mixin resize-recent-app-covers() {
+  .libraryhomeshowcases_Showcase_ .libraryhomeshowcases_ChildrenContainer_ {
+    margin: 0 2px !important;
+  }
+  .libraryhomerecentgames_RecentGame_ {
+    &:first-child {
+      .libraryhomerecentgames_RecentGameMediaContainer {
+        width: var(--cover-width-landscape) !important;
+        height: var(--cover-height) !important;
 
-      .libraryassetimage_Container_.libraryassetimage_LandscapeImage {
-        padding-top: calc(
-          var(--cover-height) - var(--landscape-cover-footer-height)
-        );
+        .libraryassetimage_Container_.libraryassetimage_LandscapeImage {
+          padding-top: calc(
+            var(--cover-height) - var(--landscape-cover-footer-height)
+          );
+        }
       }
     }
-  }
 
-  &:not(:first-child) {
-    .libraryhomerecentgames_RecentGameMediaContainer {
-      width: var(--cover-width) !important;
-      height: var(--cover-height) !important;
+    &:not(:first-child) {
+      .libraryhomerecentgames_RecentGameMediaContainer {
+        width: var(--cover-width) !important;
+        height: var(--cover-height) !important;
+      }
+    }
+
+    &:not(:last-child) {
+      margin-right: var(--grid-gap);
     }
   }
+}
 
-  &:not(:last-child) {
-    margin-right: var(--grid-gap);
+@mixin hide-game-card-badges-until-hovered() {
+  .appportrait_LibraryItemBox,
+  .libraryhomerecentgames_RecentGameMediaContainer {
+    transition-duration: 150ms !important;
+    transition-timing-function: cubic-bezier(0, 0.7, 0.8, 1) !important;
+    overflow: visible;
+  }
+  .appportrait_LibraryItemBoxShine {
+    display: none !important;
+  }
+  .appportrait_Draggable .appportrait_LibraryItemBoxSubscript {
+    pointer-events: none;
+    transition: 500ms;
+  }
+  .appportrait_Draggable:not(:hover) .appportrait_LibraryItemBoxSubscript {
+    opacity: 0;
   }
 }
-/* */
 
-/* hide game card badges until hovered */
-.appportrait_LibraryItemBox,
-.libraryhomerecentgames_RecentGameMediaContainer {
-  transition-duration: 150ms !important;
-  transition-timing-function: cubic-bezier(0, 0.7, 0.8, 1) !important;
-  overflow: visible;
-}
-.appportrait_LibraryItemBoxShine {
-  display: none !important;
-}
-.appportrait_Draggable .appportrait_LibraryItemBoxSubscript {
-  pointer-events: none;
-  transition: 500ms;
-}
-.appportrait_Draggable:not(:hover) .appportrait_LibraryItemBoxSubscript {
-  opacity: 0;
-}
-/* */
+@mixin move-add-shelf-button-to-bottom() {
+  .libraryhome_LibraryHome > div {
+    display: flex;
+    flex-direction: column;
 
-/* move "add shelf" button to the bottom */
-.libraryhome_LibraryHome > div {
-  display: flex;
-  flex-direction: column;
-
-  > .libraryhomeshowcases_Sortable {
-    order: 0;
-  }
-  > *:not(.libraryhomeshowcases_Sortable) {
-    order: 1;
+    > .libraryhomeshowcases_Sortable {
+      order: 0;
+    }
+    > *:not(.libraryhomeshowcases_Sortable) {
+      order: 1;
+    }
   }
 }
-/* */
 
-/* resize header */
-.sharedappdetailsheader_TopCapsule_,
-.sharedappdetailsheader_HeaderBackgroundImage {
-  max-height: calc(var(--game-header-height) - 64px) !important;
+@mixin resize-header() {
+  .sharedappdetailsheader_TopCapsule_,
+  .sharedappdetailsheader_HeaderBackgroundImage {
+    max-height: calc(var(--game-header-height) - 64px) !important;
+  }
+  .sharedappdetailsheader_ImgContainer_,
+  .sharedappdetailsheader_ImgSrc_ {
+    height: var(--game-header-height);
+  }
 }
-.sharedappdetailsheader_ImgContainer_,
-.sharedappdetailsheader_ImgSrc_ {
-  height: var(--game-header-height);
-}
-/* */
 
 /* disable cover hover */
 .appportrait_HoversEnabled_ .LibraryItemBox,
@@ -274,24 +281,25 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
   overflow: hidden;
 }
 
-/* fade uninstalled games in library home */
-.appportrait_LibraryBottomItems_ {
-  padding: 0;
-}
+@mixin fade-uninstalled-games-in-library-home() {
+  .appportrait_LibraryBottomItems_ {
+    padding: 0;
+  }
 
-.libraryhomeshowcases_Sortable {
-  .appportrait_Draggable:has(
-    .appportrait_UninstalledBar.appportrait_UninstalledBarBottom:not(
-        .appportrait_BarDownloading
-      )
-  ) {
-    .libraryassetimage_Image {
-      transition-duration: 300ms;
-    }
-
-    &:not(:hover) {
+  .libraryhomeshowcases_Sortable {
+    .appportrait_Draggable:has(
+      .appportrait_UninstalledBar.appportrait_UninstalledBarBottom:not(
+          .appportrait_BarDownloading
+        )
+    ) {
       .libraryassetimage_Image {
-        opacity: var(--uninstalled-game-opacity);
+        transition-duration: 300ms;
+      }
+
+      &:not(:hover) {
+        .libraryassetimage_Image {
+          opacity: var(--uninstalled-game-opacity);
+        }
       }
     }
   }
@@ -317,9 +325,15 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
 }
 
 /* hide sidebar game icons */
-.library_LeftListSizableContainer .gamelistentry_AppIcon,
-.library_LeftListSizableContainer .gamelistentry_GameIcon {
-  display: none;
+@mixin hide-sidebar-game-icons() {
+  .HoverPositionOuter,
+  .gamelistbar_Container {
+    .gamelistentry_AppIcon,
+    .gamelistentry_AppIconDownloading,
+    .gamelistentry_GameIcon {
+      display: none;
+    }
+  }
 }
 
 /* fix recent section spacing */
@@ -346,22 +360,23 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
   }
 }
 
-/* remove game hover blur */
-.appportraithover_CapsuleBackgroundContainer {
-  display: none;
+@mixin remove-game-hover-blur() {
+  .appportraithover_CapsuleBackgroundContainer {
+    display: none;
+  }
+
+  .appportraithover_ScreenshotCrossfade {
+    -webkit-mask-image: none;
+    background-color: transparent;
+    mask-image: none;
+  }
 }
 
-.appportraithover_ScreenshotCrossfade {
-  -webkit-mask-image: none;
-  background-color: transparent;
-  mask-image: none;
-}
-/* */
-
-/* remove game header blur */
-.sharedappdetailsheader_ImgSrc_ {
-  max-width: none;
-  -webkit-mask-image: none;
+@mixin remove-game-header-blur() {
+  .sharedappdetailsheader_ImgSrc_ {
+    max-width: none;
+    -webkit-mask-image: none;
+  }
 }
 
 /* game banners */
@@ -456,3 +471,16 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
     border-radius: 50% !important;
   }
 }
+
+@include fade-uninstalled-games-in-library-home();
+@include hide-address-bar();
+@include hide-game-card-badges-until-hovered();
+@include hide-news-sidebar-and-bottom-bar-until-hovered();
+@include hide-sidebar-game-icons();
+@include move-add-shelf-button-to-bottom();
+@include remove-game-header-blur();
+@include remove-game-hover-blur();
+@include resize-collection-covers();
+@include resize-grid-covers();
+@include resize-header();
+@include resize-recent-app-covers();
