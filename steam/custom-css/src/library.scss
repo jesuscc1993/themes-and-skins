@@ -216,7 +216,6 @@ body:has(.LibraryDisplaySizeSmall) .hoverposition_HoverPosition {
   .libraryhomerecentgames_RecentGameMediaContainer {
     transition-duration: 150ms !important;
     transition-timing-function: cubic-bezier(0, 0.7, 0.8, 1) !important;
-    overflow: visible;
   }
   .appportrait_LibraryItemBoxShine {
     display: none !important;
